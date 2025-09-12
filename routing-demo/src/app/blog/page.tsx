@@ -7,7 +7,12 @@ export const metadata: Metadata = {
   },
 };
 
-const page = () => {
+const page = async () => {
+  await new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Intentional delay");
+    }, 2000);
+  });
   return <h1>My blog</h1>;
 };
 
