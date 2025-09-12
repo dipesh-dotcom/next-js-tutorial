@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./styles.css";
@@ -15,9 +16,16 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   const pathName = usePathname();
-
+  const [input, setInput] = useState("");
   return (
     <div>
+      <div>
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+      </div>
       {navLinks.map(({ name, href }) => {
         const isActive =
           pathName === href || (pathName.startsWith(href) && href !== "/");
