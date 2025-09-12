@@ -1,12 +1,26 @@
 "use client";
 
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { startTransition } from "react";
 
-const ErrorBoundary = ({ error }: { error: Error }) => {
+const ErrorBoundary = ({
+  error,
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) => {
+  const router = useRouter();
+  const reload = () => {
+    startTransition(() => {
+      router.refresh();
+      reset();
+    });
+  };
   return (
     <div>
       <h1>{error.message}</h1>
-      <h1>Error occur</h1>
+      <button onClick={reload}>Try again</button>
     </div>
   );
 };
